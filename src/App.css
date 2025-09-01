@@ -1,0 +1,82 @@
+.image{
+    height: 600px;
+    width: 600px;
+}
+#signup{
+    margin-top: 120px;
+    margin-left: 150px;
+    margin-right: 150px;
+}
+#login{
+    margin-left: 500px;
+    margin-top: 15px;
+}
+#h1{
+    font-size: 50px;
+    font-weight: bold;
+    font-style: oblique;
+}
+#sigupbutton{
+    margin-top: 15px;
+}
+#data{
+    border: 2px solid black;
+    display: inline-block;
+    margin-left: 55px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    
+}
+#fooddata{
+    margin-left: 40px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+#fooddata>img{
+    height: 250px;
+    width: 250px;
+    border-radius: 10px;
+}
+#logout{
+    margin-left: 1250px;
+    margin-top: 15px;
+}
+#h2{
+    font-style: oblique;
+    font-size: 25px;
+}
+#h3{
+    font-style: oblique;
+    font-size: 25px;
+}
+#checkout{
+    margin-top: 35px;
+    margin-left: 700px;
+}
+#table{
+    border: 1px dotted black;
+    border-radius: 5px;
+}
+#input{
+    margin-left: 10px;
+    margin-right: 10px;
+    padding-top: 13px;
+    padding-bottom: 5px;
+    font-size: 15px;
+    width: 50px;
+    text-align: center;
+}
+#heading{
+    font-style: oblique;
+    font-size: 55px;
+    margin-left: 550px;
+}
+#payment{
+    margin-left: 650px;
+    margin-bottom: 15px;
+}
+#payment>h2{
+    margin-left: 10px;
+    font-size: 35px;
+}
