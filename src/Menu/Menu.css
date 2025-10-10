@@ -1,0 +1,113 @@
+/* ====== Menu Container ====== */
+.menu-main {
+  background: linear-gradient(135deg, #fef9f4, #f7f8fc);
+  padding: 10px 20px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.menu-heading {
+  font-size: 3rem;
+  color: #222;
+  margin-bottom: 20px;
+  font-weight: 700;
+  position: relative;
+}
+
+.menu-heading::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  background: #ff7043;
+  margin: 12px auto 0;
+  border-radius: 4px;
+}
+
+/* ====== Section ====== */
+.menu-popular-section {
+  margin-top: 40px;
+}
+
+.menu-subheading {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.menu-divider {
+  width: 100px;
+  height: 3px;
+  background: #ff7043;
+  border: none;
+  margin: 10px auto 20px;
+  border-radius: 3px;
+}
+
+.menu-intro {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+/* ====== Categories Grid ====== */
+.menu-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+/* ====== Category Card ====== */
+.menu-category-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 220px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.menu-category-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ====== Image Wrapper ====== */
+.menu-category-image-wrapper {
+  overflow: hidden;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+.menu-category-image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.menu-category-card:hover .menu-category-image {
+  transform: scale(1.08);
+}
+
+/* ====== Text Section ====== */
+.menu-category-text {
+  padding: 15px;
+}
+
+.menu-category-name {
+  font-size: 1.2rem;
+  color: #222;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.menu-category-desc {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.4;
+}

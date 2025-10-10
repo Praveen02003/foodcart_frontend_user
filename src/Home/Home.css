@@ -1,0 +1,186 @@
+.home-page {
+  background: linear-gradient(135deg, #e1e9e8 0%, #d7dfe0 100%);
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  min-height: 100vh;
+  padding: 60px 8%;
+}
+
+/* Hero Section */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  color: #222;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  color: #444;
+  margin: 15px 0 25px;
+  line-height: 1.6;
+}
+
+.order-btn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.order-btn:hover {
+  background: #ff3355;
+  transform: scale(1.05);
+}
+
+.hero-image {
+  flex: 1;
+  text-align: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Categories */
+.categories {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.category-subtitle {
+  color: #777;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.category-divider {
+  width: 60px;          /* length of the line */
+  height: 3px;          /* thickness */
+  background: #ff4d6d;  /* color of the line */
+  border: none;         /* remove default border */
+  margin: 10px auto 5px; /* center it with spacing */
+  border-radius: 2px;   /* rounded ends */
+}
+
+.categories h2 {
+  margin-bottom: 30px;
+  color: #ff4d6d;
+}
+
+.category-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.category-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  width: 180px;
+  overflow: hidden; /* important for rounded corners */
+  transition: 0.3s;
+  text-align: center;
+}
+
+.category-card img {
+  width: 100%;
+  height: 150px; /* set fixed height */
+  object-fit: cover; /* makes sure image covers the container without distortion */
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+
+.category-card h3 {
+  margin-top: 10px;
+  color: #333;
+}
+
+.category-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Offers Section */
+.offers {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.offers h2 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+.offer-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.offer-card {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 25px;
+  border-radius: 20px;
+  width: 280px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Why Choose Us */
+.why-choose {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.why-choose h2 {
+  color: #ff4d6d;
+  margin-bottom: 20px;
+}
+
+.why-choose ul {
+  list-style: none;
+  padding: 0;
+  line-height: 2;
+  font-size: 1.05rem;
+  color: #444;
+}
+
+.home-footer {
+  text-align: center;
+  margin-top: 60px;
+  color: #444;
+  font-size: 0.95rem;
+}

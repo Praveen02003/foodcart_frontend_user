@@ -1,0 +1,52 @@
+import React, { useContext, useEffect } from 'react'
+import { Mycontext } from '../App'
+import { getstarters } from '../Functions/Getstarters'
+import '../Categories_styles/Starters.css'
+import { getlocalstorage } from '../Functions/Getlocalstorage'
+import { addcart } from '../Functions/Addtocart'
+import { disablecartbutton } from '../Functions/Disablecartbutton'
+import { restrictuser } from '../Functions/Restrictuser'
+import { useNavigate } from 'react-router-dom'
+export const Starters = () => {
+  const {
+    starterslist,
+    setStarterslist,
+    addtocart,
+    setAddtocart,
+    cartquantity,
+    setCartquantity
+  } = useContext(Mycontext)
+
+  const navigate=useNavigate()
+
+  useEffect(() => {
+    // restrictuser(navigate)
+    getlocalstorage(setAddtocart, setCartquantity)
+    getstarters(setStarterslist)
+  }, [])
+  return (
+    <div className="starters-container">
+      <h1 className="starters-title">Starters</h1>
+
+      <div className="starters-grid">
+        {starterslist.map((data, index) => (
+          <div className="starter-card" key={index}>
+            {data.offer > 0 && (
+              <span className="starter-offer">{data.offer}% OFF</span>
+            )}
+            <img src={data.image} alt={data.name} className="starter-image" />
+
+            <h3 className="starter-name">{data.name}</h3>
+            <p className="starter-type">{data.type}</p>
+            <p className="starter-price">₹{data.price}</p>
+            <p className="starter-description">{data.description}</p>
+
+            {disablecartbutton(data, addtocart, setAddtocart, cartquantity, setCartquantity)}
+          </div>
+        ))}
+      </div>
+    </div>
+
+
+  )
+}

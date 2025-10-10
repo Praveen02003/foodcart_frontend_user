@@ -1,0 +1,53 @@
+import React, { useContext, useEffect } from 'react'
+import { Mycontext } from '../App'
+import { getbreakfasts } from '../Functions/Getbreakfasts'
+import '../Categories_styles/Breakfasts.css'
+import { getlocalstorage } from '../Functions/Getlocalstorage'
+import { addcart } from '../Functions/Addtocart'
+import { disablecartbutton } from '../Functions/Disablecartbutton'
+import { useNavigate } from 'react-router-dom'
+import { restrictuser } from '../Functions/Restrictuser'
+export const Breakfasts = () => {
+  const {
+    breakfastlist,
+    setBreakfastlist,
+    addtocart,
+    setAddtocart,
+    cartquantity,
+    setCartquantity
+  } = useContext(Mycontext)
+
+
+  const navigate=useNavigate()
+
+  useEffect(() => {
+    // restrictuser(navigate)
+    getlocalstorage(setAddtocart, setCartquantity)
+    getbreakfasts(setBreakfastlist)
+  }, [])
+  return (
+    <div className="breakfasts-container">
+      <h1 className="breakfasts-title">Breakfasts</h1>
+
+      <div className="breakfasts-grid">
+        {breakfastlist.map((data, index) => (
+          <div className="breakfast-card" key={index}>
+            {data.offer > 0 && (
+              <span className="breakfast-offer">{data.offer}% OFF</span>
+            )}
+
+            <img src={data.image} alt={data.name} className="breakfast-image" />
+
+            <h3 className="breakfast-name">{data.name}</h3>
+            <p className="breakfast-type">{data.type}</p>
+            <p className="breakfast-price">₹{data.price}</p>
+
+
+            <p className="breakfast-description">{data.description}</p>
+            {disablecartbutton(data, addtocart, setAddtocart, cartquantity, setCartquantity)}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
