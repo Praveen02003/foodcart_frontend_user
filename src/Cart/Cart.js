@@ -7,12 +7,19 @@ import { removefromcart } from '../Functions/Removefromcart'
 import { Loader } from '../Loader/Loader'
 import { updatequantity } from '../Functions/Updatequantity'
 import { gettotalprice } from '../Functions/Gettotalprice'
+import { Snackbar, Alert, Button } from "@mui/material";
 export const Cart = () => {
   const {
     cartdata,
     setCartdata,
     count,
-    setCount
+    setCount,
+    open,
+    setOpen,
+    severity,
+    setSeverity,
+    message,
+    setMessage
   } = useContext(Mycontext)
 
   const navigate = useNavigate()
@@ -63,7 +70,7 @@ export const Cart = () => {
                   </div>
                 </td>
                 <td>
-                  <button className="cart-remove-btn" onClick={() => { removefromcart(data, count, setCount) }}>Remove</button>
+                  <button className="cart-remove-btn" onClick={() => { removefromcart(data, count, setCount, setOpen, setSeverity, setMessage) }}>Remove</button>
                 </td>
               </tr>
             )
@@ -79,6 +86,16 @@ export const Cart = () => {
         <h3>Total Amount: ₹{gettotalprice(cartdata)}</h3>
         <button className="checkout-btn" onClick={() => { navigate('/checkout') }}>Checkout</button>
       </div>
+      <Snackbar
+        open={open}
+        autoHideDuration={500}
+        onClose={() => setOpen(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity={severity} onClose={() => setOpen(false)} >
+          {message}
+        </Alert>
+      </Snackbar>
     </div>
 
 

@@ -6,6 +6,7 @@ import '../Qr/Qr.css'
 import { useNavigate } from 'react-router-dom'
 import { restrictuser } from '../Functions/Restrictuser'
 import { getcarttotalprice } from '../Functions/Getcarttotalprice'
+import { getuserorders } from '../Functions/Getuserorders'
 export const Qr = () => {
     const {
         qrcode,
@@ -19,6 +20,7 @@ export const Qr = () => {
         try {
             restrictuser(navigate)
             getqrcode(setQrcode)
+            getuserorders()
         } catch (error) {
             console.log("Unable to get the Qr");
         }

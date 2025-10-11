@@ -4,6 +4,7 @@ import { Mycontext } from '../App'
 import { signupuser } from '../Functions/Signupuser'
 import { useNavigate } from 'react-router-dom'
 import { restrictuserlogin } from '../Functions/Restrictuser'
+import { Snackbar, Alert, Button } from "@mui/material";
 export const Signup = () => {
   const {
     signupname,
@@ -13,14 +14,20 @@ export const Signup = () => {
     signuppassword,
     setSignuppassword,
     signupconfirmpassword,
-    setSignupconfirmpassword
+    setSignupconfirmpassword,
+    open,
+    setOpen,
+    severity,
+    setSeverity,
+    message,
+    setMessage
   } = useContext(Mycontext)
 
   const navigate = useNavigate()
 
-  useEffect(()=>{
+  useEffect(() => {
     restrictuserlogin(navigate)
-  },[])
+  }, [])
   return (
     <div className="signup-page">
       <div className="signup-card">
@@ -70,7 +77,10 @@ export const Signup = () => {
                 signupname,
                 signupmail,
                 signuppassword,
-                signupconfirmpassword
+                signupconfirmpassword,
+                setOpen,
+                setMessage,
+                setSeverity
               )
             }
           >
@@ -88,6 +98,16 @@ export const Signup = () => {
           </span>
         </p>
       </div>
+      <Snackbar
+        open={open}
+        autoHideDuration={500}
+        onClose={() => setOpen(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity={severity} onClose={() => setOpen(false)} >
+          {message}
+        </Alert>
+      </Snackbar>
     </div>
 
 

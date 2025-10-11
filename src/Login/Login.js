@@ -4,19 +4,26 @@ import { Mycontext } from '../App'
 import { loginuser } from '../Functions/Loginuser'
 import { useNavigate } from 'react-router-dom'
 import { restrictuserlogin } from '../Functions/Restrictuser'
+import { Snackbar, Alert, Button } from "@mui/material";
 export const Login = () => {
   const {
     loginmail,
     setLoginmail,
     loginpassword,
-    setLoginpassword
+    setLoginpassword,
+    open,
+    setOpen,
+    severity,
+    setSeverity,
+    message,
+    setMessage
   } = useContext(Mycontext)
 
   const navigate = useNavigate()
 
-  useEffect(()=>{
+  useEffect(() => {
     restrictuserlogin(navigate)
-  },[])
+  }, [])
 
   return (
     <div className="login-page">
@@ -43,7 +50,7 @@ export const Login = () => {
             />
           </label>
 
-          <button onClick={() => loginuser(loginmail, loginpassword, navigate)}>
+          <button onClick={() => loginuser(loginmail, loginpassword, navigate, setOpen, setSeverity, setMessage)}>
             Login
           </button>
         </div>
@@ -55,6 +62,16 @@ export const Login = () => {
           </span>
         </p>
       </div>
+      <Snackbar
+        open={open}
+        autoHideDuration={500}
+        onClose={() => setOpen(false)}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert severity={severity} onClose={() => setOpen(false)} >
+          {message}
+        </Alert>
+      </Snackbar>
     </div>
 
   )

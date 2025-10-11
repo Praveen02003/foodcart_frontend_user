@@ -1,4 +1,4 @@
-export const removefromcart = (data, count, setCount) => {
+export const removefromcart = (data, count, setCount, setOpen, setSeverity, setMessage) => {
     const token = localStorage.getItem("token")
     const usermail = localStorage.getItem("usermail") || ""
     const cartdata = JSON.parse(localStorage.getItem("cartitems")) || JSON.parse(localStorage.getItem(`${usermail}cartitems`)) || {}
@@ -8,6 +8,9 @@ export const removefromcart = (data, count, setCount) => {
         if (data.name in cartquantity) {
             delete cartdata[data.name]
             delete cartquantity[data.name]
+            setOpen(true)
+            setMessage("Item removed")
+            setSeverity("success")
             if (token) {
                 localStorage.setItem(`${usermail}cartitems`, JSON.stringify(cartdata))
                 localStorage.setItem(`${usermail}cartquantity`, JSON.stringify(cartquantity))

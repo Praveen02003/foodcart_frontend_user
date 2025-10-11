@@ -2,14 +2,10 @@ import axios from "../Axios/Axios.js"
 
 export const getloginuserdata = async () => {
     const token=localStorage.getItem("token")
-    const userdata = {
-        usertoken: token
-    }
     try {
-        const response = await axios.post('/getuserdata', userdata, {
+        const response = await axios.post('/getuserdata', {
             headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             }
         })
         localStorage.setItem("username",JSON.stringify(response.data.message.name))

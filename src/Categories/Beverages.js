@@ -8,7 +8,7 @@ import { getlocalstorage } from '../Functions/Getlocalstorage.js'
 import { disablecartbutton } from '../Functions/Disablecartbutton.js'
 import { useNavigate } from 'react-router-dom'
 import { restrictuser } from '../Functions/Restrictuser.js'
-
+import { Snackbar, Alert, Button } from "@mui/material";
 export const Beverages = () => {
   const {
     beverageslist,
@@ -16,10 +16,16 @@ export const Beverages = () => {
     addtocart,
     setAddtocart,
     cartquantity,
-    setCartquantity
+    setCartquantity,
+    open,
+    setOpen,
+    severity,
+    setSeverity,
+    message,
+    setMessage
   } = useContext(Mycontext)
 
-  const navigate=useNavigate()
+  const navigate = useNavigate()
 
   useEffect(() => {
     // restrictuser(navigate)
@@ -45,10 +51,20 @@ export const Beverages = () => {
             <p className="beverage-description">{data.description}</p>
 
             {/* Add to Cart Button */}
-            {disablecartbutton(data, addtocart, setAddtocart, cartquantity, setCartquantity)}
+            {disablecartbutton(data, addtocart, setAddtocart, cartquantity, setCartquantity, setOpen, setSeverity, setMessage)}
           </div>
         ))}
       </div>
+      <Snackbar
+        open={open}
+        autoHideDuration={500}
+        onClose={() => setOpen(false)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert severity={severity} onClose={() => setOpen(false)} >
+          {message}
+        </Alert>
+      </Snackbar>
     </div>
 
   )

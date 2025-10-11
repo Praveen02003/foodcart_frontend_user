@@ -7,6 +7,7 @@ import { addcart } from '../Functions/Addtocart'
 import { disablecartbutton } from '../Functions/Disablecartbutton'
 import { restrictuser } from '../Functions/Restrictuser'
 import { useNavigate } from 'react-router-dom'
+import { Snackbar, Alert, Button } from "@mui/material";
 export const Rolls = () => {
   const {
     rollslist,
@@ -14,10 +15,16 @@ export const Rolls = () => {
     addtocart,
     setAddtocart,
     cartquantity,
-    setCartquantity
+    setCartquantity,
+    open,
+    setOpen,
+    severity,
+    setSeverity,
+    message,
+    setMessage
   } = useContext(Mycontext)
 
-  const navigate=useNavigate()
+  const navigate = useNavigate()
 
   useEffect(() => {
     // restrictuser(navigate)
@@ -41,10 +48,20 @@ export const Rolls = () => {
             <p className="roll-price">₹{data.price}</p>
             <p className="roll-description">{data.description}</p>
 
-            {disablecartbutton(data, addtocart, setAddtocart, cartquantity, setCartquantity)}
+            {disablecartbutton(data, addtocart, setAddtocart, cartquantity, setCartquantity, setOpen, setSeverity, setMessage)}
           </div>
         ))}
       </div>
+      <Snackbar
+        open={open}
+        autoHideDuration={500}
+        onClose={() => setOpen(false)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert severity={severity} onClose={() => setOpen(false)} >
+          {message}
+        </Alert>
+      </Snackbar>
     </div>
 
   )

@@ -63,6 +63,10 @@ function App() {
 
   const [avatar, setAvatar] = useState(false);
 
+  const [open, setOpen] = useState(false);
+  const [severity, setSeverity] = useState("");
+  const [message, setMessage] = useState("");
+
   return (
     <Router>
       <Mycontext.Provider value={{
@@ -115,7 +119,13 @@ function App() {
         qrcode,
         setQrcode,
         avatar,
-        setAvatar
+        setAvatar,
+        open,
+        setOpen,
+        severity,
+        setSeverity,
+        message,
+        setMessage
 
       }}>
         <Header />
