@@ -5,12 +5,15 @@ import { loginuser } from '../Functions/Loginuser'
 import { useNavigate } from 'react-router-dom'
 import { restrictuserlogin } from '../Functions/Restrictuser'
 import { Snackbar, Alert, Button } from "@mui/material";
+import { rememberme } from '../Functions/Remeberme'
 export const Login = () => {
   const {
     loginmail,
     setLoginmail,
     loginpassword,
     setLoginpassword,
+    count,
+    setCount,
     open,
     setOpen,
     severity,
@@ -23,7 +26,7 @@ export const Login = () => {
 
   useEffect(() => {
     restrictuserlogin(navigate)
-  }, [])
+  }, [count])
 
   return (
     <div className="login-page">
@@ -38,6 +41,7 @@ export const Login = () => {
               type="email"
               placeholder="Enter your email"
               onChange={(e) => setLoginmail(e.target.value)}
+              value={localStorage.getItem("remembermail")}
             />
           </label>
 
@@ -50,9 +54,18 @@ export const Login = () => {
             />
           </label>
 
+          <div className="remember-container">
+            <input type="checkbox" onChange={() => { rememberme(loginmail, count, setCount) }} checked={localStorage.getItem("remembermail")} />
+            <span>Remember me</span>
+          </div>
           <button onClick={() => loginuser(loginmail, loginpassword, navigate, setOpen, setSeverity, setMessage)}>
             Login
           </button>
+        </div>
+        <div className="forgot-password">
+          <label>
+            <p onClick={()=>{navigate('/forgetpassword')}}>Forgot password?</p>
+          </label>
         </div>
 
         <p className="signup-text">

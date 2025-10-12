@@ -48,6 +48,7 @@ export const Offer = () => {
 
               <h3 className="offer-name">{data.name}</h3>
               <p className="offer-type">{data.type}</p>
+              {data.defaultprice > 0 ? <p className="offer-defaultprice">₹{data.defaultprice}</p> : ""}
               <p className="offer-price">₹{data.price}</p>
 
               <p className="offer-description">{data.description}</p>

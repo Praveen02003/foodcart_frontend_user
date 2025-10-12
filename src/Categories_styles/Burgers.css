@@ -19,7 +19,8 @@
   display: block;
   width: 80px;
   height: 3px;
-  background: #ff7043; /* matches offer label */
+  background: #ff7043;
+  /* matches offer label */
   margin: 8px auto 0;
   border-radius: 3px;
 }
@@ -53,7 +54,8 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  background: #ff7043; /* orange offer color */
+  background: #ff7043;
+  /* orange offer color */
   color: #fff;
   font-weight: 600;
   padding: 5px 10px;
@@ -89,6 +91,14 @@
 .burger-price {
   font-weight: 600;
   color: #2c7a7b;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.burger-defaultprice {
+  text-decoration: line-through;
+  font-weight: 600;
+  color: #92a5a5;
   font-size: 1rem;
   margin-bottom: 8px;
 }

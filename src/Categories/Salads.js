@@ -45,6 +45,8 @@ export const Salads = () => {
 
             <h3 className="salad-name">{data.name}</h3>
             <p className="salad-type">{data.type}</p>
+            {data.defaultprice > 0 ? <p className="salad-defaultprice">₹{data.defaultprice}</p> : ""}
+
             <p className="salad-price">₹{data.price}</p>
             <p className="salad-description">{data.description}</p>
 

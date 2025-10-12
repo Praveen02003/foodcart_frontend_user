@@ -1,6 +1,6 @@
 /* Background */
 .login-page {
-  min-height: 80vh;
+  min-height: 90vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -109,13 +109,76 @@
   color: #302b9a;
 }
 
+/* Horizontal Remember Me */
+.remember-container {
+  display: flex;
+  align-items: center;
+  /* vertically center checkbox and text */
+  gap: 10px;
+  /* space between checkbox and text */
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  margin-bottom: 20px;
+  /* spacing from other elements */
+}
+
+.remember-container input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #ff6f61;
+  /* theme color when checked */
+  cursor: pointer;
+}
+
+/* ====== Forgot Password ====== */
+.forgot-password {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  font-family: "Poppins", sans-serif;
+  padding-top: 25px;
+}
+
+.forgot-password p {
+  margin: 0;
+  font-size: 14px;
+  color: #000000;        /* theme color */
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.forgot-password p:hover {
+  color: #0062f6;
+  text-decoration: underline;
+}
+
+
+
+
+
+
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes floatUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }

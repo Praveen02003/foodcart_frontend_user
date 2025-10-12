@@ -45,6 +45,8 @@ export const Rolls = () => {
 
             <h3 className="roll-name">{data.name}</h3>
             <p className="roll-type">{data.type}</p>
+            {data.defaultprice > 0 ? <p className="roll-defaultprice">₹{data.defaultprice}</p> : ""}
+
             <p className="roll-price">₹{data.price}</p>
             <p className="roll-description">{data.description}</p>
 

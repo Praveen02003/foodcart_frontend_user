@@ -19,7 +19,8 @@
   display: block;
   width: 80px;
   height: 3px;
-  background: #ff7043; /* offer label color */
+  background: #ff7043;
+  /* offer label color */
   margin: 8px auto 0;
   border-radius: 3px;
 }
@@ -36,7 +37,7 @@
 .dessert-card {
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   padding: 18px;
   width: 230px;
   position: relative;
@@ -45,7 +46,7 @@
 
 .dessert-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
 /* ====== Offer Label ====== */
@@ -89,6 +90,14 @@
 .dessert-price {
   font-weight: 600;
   color: #2c7a7b;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.dessert-defaultprice {
+  text-decoration: line-through;
+  font-weight: 600;
+  color: #92a5a5;
   font-size: 1rem;
   margin-bottom: 8px;
 }

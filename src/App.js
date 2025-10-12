@@ -67,6 +67,9 @@ function App() {
   const [severity, setSeverity] = useState("");
   const [message, setMessage] = useState("");
 
+  const [updatemail, setUpdatemail] = useState("")
+  const [updatepassword, setUpdatepassword] = useState("")
+
   return (
     <Router>
       <Mycontext.Provider value={{
@@ -125,7 +128,11 @@ function App() {
         severity,
         setSeverity,
         message,
-        setMessage
+        setMessage,
+        updatemail,
+        setUpdatemail,
+        updatepassword,
+        setUpdatepassword
 
       }}>
         <Header />

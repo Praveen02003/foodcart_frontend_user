@@ -45,6 +45,8 @@ export const Starters = () => {
 
             <h3 className="starter-name">{data.name}</h3>
             <p className="starter-type">{data.type}</p>
+            {data.defaultprice > 0 ? <p className="starter-defaultprice">₹{data.defaultprice}</p> : ""}
+
             <p className="starter-price">₹{data.price}</p>
             <p className="starter-description">{data.description}</p>
 

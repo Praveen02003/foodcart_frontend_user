@@ -45,6 +45,8 @@ export const Populars = () => {
 
             <h3 className="popular-name">{data.name}</h3>
             <p className="popular-type">{data.type}</p>
+            {data.defaultprice > 0 ? <p className="popular-defaultprice">₹{data.defaultprice}</p> : ""}
+
             <p className="popular-price">₹{data.price}</p>
             <p className="popular-description">{data.description}</p>
 
