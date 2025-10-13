@@ -67,7 +67,7 @@ export const Home = () => {
 
         {/* Why Choose Us */}
         <section className="why-choose">
-          <h2>Why Choose FoodieApp?</h2>
+          <h2>Why Choose Tastenow?</h2>
           <hr className="category-divider" />
           <ul>
             <li>Super-fast delivery right to your doorstep</li>
@@ -78,7 +78,7 @@ export const Home = () => {
         </section>
 
         <footer className="home-footer">
-          <p>Made with by FoodieApp — Bringing food and smiles together.</p>
+          <p>Made with by Tastenow — Bringing food and smiles together.</p>
         </footer>
       </div>
     </div>

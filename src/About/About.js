@@ -12,10 +12,10 @@ export const About = () => {
         <div className="about-page">
             <section className="about-hero">
                 <div className="about-text">
-                    <h1>About <span>FoodieApp</span></h1>
+                    <h1>About <span>Tastenow</span></h1>
                     <hr className="about-divider" />
                     <p>
-                        Welcome to <strong>FoodieApp</strong> — your one-stop destination for delicious food, quick delivery, and a satisfying dining experience from the comfort of your home.
+                        Welcome to <strong>Tastenow</strong> — your one-stop destination for delicious food, quick delivery, and a satisfying dining experience from the comfort of your home.
                     </p>
                 </div>
                 <div className="about-image">
@@ -28,7 +28,7 @@ export const About = () => {
                 <hr className="about-divider" />
                 <p>
                     Our goal is simple — to bring the best restaurants and cuisines straight to your doorstep.
-                    We believe food is more than just a meal — it’s an experience that connects people, cultures, and emotions.
+                    We believe food is more than just a meal — it's an experience that connects people, cultures, and emotions.
                 </p>
             </section>
 
@@ -37,7 +37,7 @@ export const About = () => {
                 <hr className="about-divider" />
                 <ul>
                     <li>Fast and reliable food delivery across your city.</li>
-                    <li>Wide variety of cuisines – from street food to fine dining.</li>
+                    <li>Wide variety of cuisines - from street food to fine dining.</li>
                     <li>Easy and secure online payments.</li>
                     <li>Exclusive discounts and special offers every day.</li>
                     <li>Verified restaurants with real customer reviews.</li>
@@ -53,9 +53,9 @@ export const About = () => {
             </section>
 
             <section className="about-footer">
-                <h3>Join the <span>FoodieApp</span> Family Today!</h3>
+                <h3>Join the <span>Tastenow</span> Family Today!</h3>
                 <p>
-                    Whether you're craving pizza, burgers, or something sweet, <strong>FoodieApp</strong> has got you covered.
+                    Whether you're craving pizza, burgers, or something sweet, <strong>Tastenow</strong> has got you covered.
                     Order now and taste the joy of hassle-free food delivery.
                 </p>
             </section>

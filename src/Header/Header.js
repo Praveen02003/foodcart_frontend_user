@@ -15,7 +15,7 @@ export const Header = () => {
     <header className="header">
       {/* Logo */}
       <div className="logo">
-        <h2>🍔FoodieApp</h2>
+        <h2>🍔Tastenow</h2>
       </div>
 
       {/* Navigation Menu */}
