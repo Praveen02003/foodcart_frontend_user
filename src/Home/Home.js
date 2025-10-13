@@ -3,6 +3,7 @@ import '../Home/Home.css'
 import categoriessection from '../Json/images.json'
 import { useNavigate } from 'react-router-dom'
 import { restrictuser } from '../Functions/Restrictuser'
+import { loader } from '../Loader/Loader'
 export const Home = () => {
   const navigate=useNavigate()
 

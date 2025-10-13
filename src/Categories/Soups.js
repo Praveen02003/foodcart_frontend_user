@@ -8,6 +8,7 @@ import { disablecartbutton } from '../Functions/Disablecartbutton'
 import { restrictuser } from '../Functions/Restrictuser'
 import { useNavigate } from 'react-router-dom'
 import { Snackbar, Alert, Button } from "@mui/material";
+import { loader } from '../Loader/Loader'
 export const Soups = () => {
   const {
     soupslist,
@@ -36,7 +37,7 @@ export const Soups = () => {
       <h1 className="soups-title">Soups</h1>
 
       <div className="soups-grid">
-        {soupslist.map((data, index) => (
+        {soupslist.length > 0 ? soupslist.map((data, index) => (
           <div className="soup-card" key={index}>
             {data.offer > 0 && (
               <span className="soup-offer">{data.offer}% OFF</span>
@@ -52,7 +53,7 @@ export const Soups = () => {
 
             {disablecartbutton(data, addtocart, setAddtocart, cartquantity, setCartquantity, setOpen, setSeverity, setMessage)}
           </div>
-        ))}
+        )) : loader()}
       </div>
       <Snackbar
         open={open}
