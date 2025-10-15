@@ -27,6 +27,7 @@ export const Qr = () => {
     }, [])
     return (
         <div className="payment-container">
+            
             <h1 className="payment-title">Scan QR to Pay</h1>
 
             <div className="payment-card">
@@ -36,7 +37,7 @@ export const Qr = () => {
                 </p>
             </div>
 
-            <p className="payment-note">Thank you for ordering with <span>FoodieApp</span></p>
+            <p className="payment-note">Thank you for ordering with <span>Tastenow</span></p>
         </div>
 
     )

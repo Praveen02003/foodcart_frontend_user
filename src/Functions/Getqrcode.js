@@ -1,6 +1,20 @@
+import axios from "../Axios/Axios.js"
 import { getcarttotalprice } from "./Getcarttotalprice"
 
-export const getqrcode = (setQrcode) => {
-    const getqrapi = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${getcarttotalprice()}`
-    setQrcode(getqrapi)
+export const getqrcode = async (setQrcode) => {
+    try {
+        const totalprice = getcarttotalprice()
+        const id = Math.random()
+        const userdata = {
+            amount: totalprice,
+            orderId: id
+        }
+        const response = await axios.post('/generateqr', userdata)
+        setQrcode(response.data.qrImage)
+
+    } catch (error) {
+        console.log("error");
+        
+    }
+
 }
